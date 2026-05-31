@@ -1,0 +1,31 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: findmy
+  datasource:
+    url: ${JDBC_DATABASE_URL:jdbc:postgresql://localhost:5432/findmy}
+    username: ${DB_USERNAME:findmy}
+    password: ${DB_PASSWORD:findmy}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:change-this-secret-to-a-long-random-256-bit-value}
+    access-token-ms: ${APP_ACCESS_TOKEN_MS:900000}
+    refresh-token-ms: ${APP_REFRESH_TOKEN_MS:604800000}
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
